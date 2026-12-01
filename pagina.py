@@ -120,11 +120,11 @@ with col3:
 idioma = st.session_state.idioma
 
 menus = { "Español": {"Evento": "Evento", "Amazonicas": "Amazonicas", "Programación": "Programación", "Organizadores": "Organizadores", 
-                      "Convocatoria": "Convocatoria de resúmenes", "Cursos": "Cursos", "Información": "Información"}, 
+                      "Convocatoria": "Convocatoria de resúmenes", "Cursos": "Cursos", "Inscripción": "Inscripción", "Información": "Información"}, 
          "English": {"Evento": "Event", "Amazonicas": "Amazonicas", "Programación": "Program", "Organizadores": "Organizers",
-                     "Convocatoria": "Call for abstracts", "Cursos": "Courses", "Información": "Information"}, 
+                     "Convocatoria": "Call for abstracts", "Cursos": "Courses", "Inscripción": "Registration", "Información": "Information"}, 
          "Português": {"Evento": "Evento", "Amazonicas": "Amazonicas", "Programación": "Programação", "Organizadores": "Organizadores",
-                       "Convocatoria": "Chamada para resumos", "Cursos": "Coursos", "Información": "Informações"} }
+                       "Convocatoria": "Chamada para resumos", "Cursos": "Coursos", "Inscripción": "Inscrição", "Información": "Informações"} }
 
 opciones_menu = [
     menus[idioma]["Evento"],
@@ -133,6 +133,7 @@ opciones_menu = [
     menus[idioma]["Organizadores"],
     menus[idioma]["Convocatoria"],
     menus[idioma]["Cursos"],
+    menus[idioma]["Inscripción"],
     menus[idioma]["Información"]
 ]
 
@@ -1145,6 +1146,241 @@ convocatoria_4 = {
     }
 }
 
+tarifas = {
+    "Español": {
+        "titulo": "Tarifas",
+        "columnas": [
+            "Categoría",
+            "Con presentación oral/poster",
+            "Sin presentación"
+        ],
+        "filas": [
+            ["Profesor(a)/Investigador(a)", "US$ 60", "US$ 40"],
+            ["Estudiante de universidad sudamericana", "US$ 20", "US$ 15"],
+            ["Estudiante de otra región (no universidad sudamericana)", "US$ 30", "US$ 25"],
+            ["Investigador(a) indígena, profesor(a) de educación básica", "US$ 10", "—"],
+            ["1 Curso intensivo", "US$ 15", "—"],
+            ["2 Cursos intensivos", "US$ 25", "—"]
+        ]
+    },
+
+    "English": {
+        "titulo": "Fees",
+        "columnas": [
+            "Category",
+            "With Paper/Poster presentation",
+            "Without presentation"
+        ],
+        "filas": [
+            ["Professor/Researcher", "US$ 60", "US$ 40"],
+            ["Students from South American university", "US$ 20", "US$ 15"],
+            ["Students from elsewhere (not South American university)", "US$ 30", "US$ 25"],
+            ["Indigenous researcher, basic education teacher", "US$ 10", "—"],
+            ["1 Intensive course", "US$ 15", "—"],
+            ["2 Intensive courses", "US$ 25", "—"]
+        ]
+    },
+
+    "Português": {
+        "titulo": "Taxas",
+        "columnas": [
+            "Categoria",
+            "Com apresentação oral/pôster",
+            "Sem apresentação"
+        ],
+        "filas": [
+            ["Professor(a)/Pesquisador(a)", "US$ 60", "US$ 40"],
+            ["Estudantes da universidade sul-americana", "US$ 20", "US$ 15"],
+            ["Estudantes de outros lugares (não universidade sul-americana)", "US$ 30", "US$ 25"],
+            ["Pesquisador(a) indígena, professor(a) de educação básica", "US$ 10", "—"],
+            ["1 Curso intensivo", "US$ 15", "—"],
+            ["2 Cursos intensivos", "US$ 25", "—"]
+        ]
+    }
+}
+
+organizadores = {
+    "Español": {
+        "comite_local": {
+            "titulo": "Comité Local",
+            "miembros": [
+                "Jaime Peña, Pontificia Universidad Católica del Perú",
+                "Rosa Luisa Gonzales, Pontificia Universidad Católica del Perú",
+                "Adriano Ingunza, Pontificia Universidad Católica del Perú",
+                "Zoe Poirier, Universidad de Leiden",
+                "Carlos Barrientos, Universidad de Leipzig"
+            ]
+        },
+        "comite_permanente": {
+            "titulo": "Comité Permanente",
+            "miembros": [
+                "Katarzyna (Kasia) Wojtylak, Universidad de Varsovia",
+                "Isabella Coutinho, Universidad Estatal de Roraima",
+                "Ana Vilacy Galucio, Museo Paraense Emilio Goeldi",
+                "Zachary O’Hagan, Universidad de California en Berkeley"
+            ]
+        },
+        "comite_cientifico": {
+            "titulo": "Comité Científico",
+            "simposios": [
+                {
+                    "titulo": "Simposio general",
+                    "miembros": [
+                        "Elder Lanes (Universidad Federal de Roraima)",
+                        "Kasia Wojtylak (Universidad de Varsovia)",
+                        "Sidi Facundes (Universidad Federal de Pará)"
+                    ]
+                },
+                {
+                    "titulo": "Simposio de fonología",
+                    "miembros": [
+                        "Spike Gildea (Universidad de Oregon)",
+                        "Uli Reich (Universidad Libre de Berlín)",
+                        "Sebastian Drude (Museo Paraense Emilio Goeldi)"
+                    ]
+                },
+                {
+                    "titulo": "Simposio de morfosintaxis",
+                    "miembros": [
+                        "Luciana Storto (Universidad de Sao Paulo)",
+                        "Suzi Lima (Universidad de Toronto)"
+                    ]
+                },
+                {
+                    "titulo": "Simposio de lenguaje y sociedad",
+                    "miembros": [
+                        "Bernat Bardagil (Universidad de Leiden)",
+                        "Héloïse Calame (Universidad de Helsinki)",
+                        "Carla Daniele Costa (Universidad Federal de Pará)",
+                        "Ana Vilacy Galucio (Museo Paraense Emilio Goeldi)",
+                        "Alba Hermida Rodríguez (Universidad de Leiden)"
+                    ]
+                }
+            ]
+        }
+    },
+
+    "English": {
+        "comite_local": {
+            "titulo": "Local Committee",
+            "miembros": [
+                "Jaime Peña, Pontifical Catholic University of Peru",
+                "Rosa Luisa Gonzales, Pontifical Catholic University of Peru",
+                "Adriano Ingunza, Pontifical Catholic University of Peru",
+                "Zoe Poirier, Leiden University",
+                "Carlos Barrientos, University of Leipzig"
+            ]
+        },
+        "comite_permanente": {
+            "titulo": "Permanent Committee",
+            "miembros": [
+                "Katarzyna (Kasia) Wojtylak, University of Warsaw",
+                "Isabella Coutinho, State University of Roraima",
+                "Ana Vilacy Galucio, Emilio Goeldi Museum",
+                "Zachary O’Hagan, University of California, Berkeley"
+            ]
+        },
+        "comite_cientifico": {
+            "titulo": "Scientific Committee",
+            "simposios": [
+                {
+                    "titulo": "General symposium",
+                    "miembros": [
+                        "Elder Lanes (Federal University of Roraima)",
+                        "Kasia Wojtylak (University of Warsaw)",
+                        "Sidi Facundes (Federal University of Pará)"
+                    ]
+                },
+                {
+                    "titulo": "Phonology symposium",
+                    "miembros": [
+                        "Spike Gildea (University of Oregon)",
+                        "Uli Reich (Free University of Berlin)",
+                        "Sebastian Drude (Emilio Goeldi Paraense Museum)"
+                    ]
+                },
+                {
+                    "titulo": "Morphosyntax symposium",
+                    "miembros": [
+                        "Luciana Storto (University of São Paulo)",
+                        "Suzi Lima (University of Toronto)"
+                    ]
+                },
+                {
+                    "titulo": "Symposium on language and society",
+                    "miembros": [
+                        "Bernat Bardagil (Leiden University)",
+                        "Héloïse Calame (University of Helsinki)",
+                        "Carla Daniele Costa (Federal University of Pará)",
+                        "Ana Vilacy Galucio (Emilio Goeldi Paraense Museum)",
+                        "Alba Hermida Rodríguez (Leiden University)"
+                    ]
+                }
+            ]
+        }
+    },
+
+    "Português": {
+        "comite_local": {
+            "titulo": "Comitê Local",
+            "miembros": [
+                "Jaime Peña, Pontifícia Universidade Católica do Peru",
+                "Rosa Luisa Gonzales, Pontifícia Universidade Católica do Peru",
+                "Adriano Ingunza, Pontifícia Universidade Católica do Peru",
+                "Zoe Poirier, Universidade de Leiden",
+                "Carlos Barrientos, Universidade de Leipzig"
+            ]
+        },
+        "comite_permanente": {
+            "titulo": "Comitê Permanente",
+            "miembros": [
+                "Katarzyna (Kasia) Wojtylak, Universidade de Varsóvia",
+                "Isabella Coutinho, Universidade Estadual de Roraima",
+                "Ana Vilacy Galucio, Museu Paraense Emílio Goeldi",
+                "Zachary O’Hagan, Universidade da Califórnia, Berkeley"
+            ]
+        },
+        "comite_cientifico": {
+            "titulo": "Comitê Científico",
+            "simposios": [
+                {
+                    "titulo": "Simpósio geral",
+                    "miembros": [
+                        "Elder Lanes (Universidade Federal de Roraima)",
+                        "Kasia Wojtylak (Universidade de Varsóvia)",
+                        "Sidi Facundes (Universidade Federal do Pará)"
+                    ]
+                },
+                {
+                    "titulo": "Simpósio de fonologia",
+                    "miembros": [
+                        "Spike Gildea (Universidade do Oregon)",
+                        "Uli Reich (Universidade Livre de Berlim)",
+                        "Sebastian Drude (Museu Paraense Emílio Goeldi)"
+                    ]
+                },
+                {
+                    "titulo": "Simpósio de morfossintaxe",
+                    "miembros": [
+                        "Luciana Storto (Universidade de São Paulo)",
+                        "Suzi Lima (Universidade de Toronto)"
+                    ]
+                },
+                {
+                    "titulo": "Simpósio sobre língua e sociedade",
+                    "miembros": [
+                        "Bernat Bardagil (Universidade de Leiden)",
+                        "Héloïse Calame (Universidade de Helsinque)",
+                        "Carla Daniele Costa (Universidade Federal do Pará)",
+                        "Ana Vilacy Galucio (Museu Paraense Emílio Goeldi)",
+                        "Alba Hermida Rodríguez (Universidade de Leiden)"
+                    ]
+                }
+            ]
+        }
+    }
+}
+
 opciones = option_menu(
     menu_title=None,
     options=opciones_menu,
@@ -1155,6 +1391,7 @@ opciones = option_menu(
         "people",
         "megaphone",
         "mortarboard",
+        "cash",
         "info-circle"
     ],
     menu_icon="cast",
@@ -1217,9 +1454,159 @@ elif opciones == menus[idioma]["Programación"]:
   st.header(menus[idioma]["Programación"]) 
   st.write("Información sobre Programación") 
 
-elif opciones == menus[idioma]["Organizadores"]: 
-  st.header(menus[idioma]["Organizadores"]) 
-  st.write("Información sobre Organizadores") 
+elif opciones == menus[idioma]["Organizadores"]:
+
+    datos = organizadores[idioma]
+
+    st.markdown(
+        """
+        <style>
+        /* Títulos de los comités */
+        .titulo-comite {
+            color: #422B26 !important;
+            font-size: 30px;
+            font-weight: bold;
+            margin-top: 20px;
+            margin-bottom: 12px;
+        }
+
+        /* Subtítulos de los simposios */
+        .titulo-simposio {
+            color: #422B26 !important;
+            font-size: 25px;
+            font-weight: bold;
+            margin-top: 15px;
+            margin-bottom: 8px;
+        }
+
+        /* Texto de los integrantes */
+        .miembro-comite {
+            color: #422B26 !important;
+            font-size: 18px;
+            margin-left: 10px;
+            margin-bottom: 8px;
+        }
+
+        /* Separadores */
+        .separador-comite {
+            border: none;
+            border-top: 1px solid #e0d5ce;
+            margin-top: 20px;
+            margin-bottom: 20px;
+        }
+        </style>
+        """,
+        unsafe_allow_html=True
+    )
+
+    # Comité Local
+    st.markdown(
+        f'<div class="titulo-comite">{datos["comite_local"]["titulo"]}</div>',
+        unsafe_allow_html=True
+    )
+
+    for miembro in datos["comite_local"]["miembros"]:
+        st.markdown(
+            f'<div class="miembro-comite">• {miembro}</div>',
+            unsafe_allow_html=True
+        )
+
+    st.markdown('<hr class="separador-comite">', unsafe_allow_html=True)
+
+    # Comité Permanente
+    st.markdown(
+        f'<div class="titulo-comite">{datos["comite_permanente"]["titulo"]}</div>',
+        unsafe_allow_html=True
+    )
+
+    for miembro in datos["comite_permanente"]["miembros"]:
+        st.markdown(
+            f'<div class="miembro-comite">• {miembro}</div>',
+            unsafe_allow_html=True
+        )
+
+    st.markdown('<hr class="separador-comite">', unsafe_allow_html=True)
+
+    # Comité Científico
+    st.markdown(
+        f'<div class="titulo-comite">{datos["comite_cientifico"]["titulo"]}</div>',
+        unsafe_allow_html=True
+    )
+
+    for simposio in datos["comite_cientifico"]["simposios"]:
+
+        st.markdown(
+            f'<div class="titulo-simposio">{simposio["titulo"]}</div>',
+            unsafe_allow_html=True
+        )
+
+        for miembro in simposio["miembros"]:
+            st.markdown(
+                f'<div class="miembro-comite">• {miembro}</div>',
+                unsafe_allow_html=True
+            )
+
+    col1, col2, col3 = st.columns(3)
+    col1.image("departamento.png")
+    col2.image("facultad.png")
+    col3.image("especialidad.png")
+
+    col1, col2, col3 = st.columns(3)
+    col1.image("maestria.png")
+    col2.image("grupo.png")
+    col3.image("chana.png")
+
+elif opciones == menus[idioma]["Inscripción"]:
+
+    datos = tarifas[idioma]
+
+    df_tarifas = pd.DataFrame(
+        datos["filas"],
+        columns=datos["columnas"]
+    )
+
+    st.markdown(
+        """
+        <style>
+        div[data-testid="stTable"] {
+            width: 100%;
+        }
+
+        div[data-testid="stTable"] table {
+            width: 100%;
+            border-collapse: collapse;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        div[data-testid="stTable"] thead tr th {
+            background-color: #7f3213 !important;
+            color: white !important;
+            font-weight: bold !important;
+            text-align: center !important;
+            padding: 14px !important;
+            border: 1px solid #7f3213 !important;
+        }
+
+        div[data-testid="stTable"] tbody tr td {
+            padding: 12px !important;
+            border: 1px solid #e0d5ce !important;
+            color: #333333 !important;
+        }
+
+        div[data-testid="stTable"] tbody tr:nth-child(even) {
+            background-color: #f5eee9 !important;
+        }
+
+        div[data-testid="stTable"] tbody tr:nth-child(odd) {
+            background-color: #ffffff !important;
+        }
+        </style>
+        """,
+        unsafe_allow_html=True
+    )
+
+    st.table(df_tarifas)
     
 elif opciones == menus[idioma]["Convocatoria"]:
     st.markdown(f"""<h2 style="color:#7f3213; text-align:center; font-size:35px;">{convocatoria_3[idioma]["Titulo"]}</h2>""",unsafe_allow_html=True)
@@ -1528,3 +1915,7 @@ elif opciones == menus[idioma]["Convocatoria"]:
         """,
         unsafe_allow_html=True
     )
+
+
+
+
